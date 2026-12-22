@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: thirdylacson69-arch/OurSpace-Web
-          ref: 8fe04b59420f472463394816fa6182b4bfef21cc
+          ref: 2c3fececf81b7da33fdbd2d608a1eb6436a5d7c0
           persist-credentials: false
       - run: |
           grep -F '<title>Hamstah</title>' index.html
