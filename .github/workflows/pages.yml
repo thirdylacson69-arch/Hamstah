@@ -1,0 +1,28 @@
+name: Publish Hamstah
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: pages
+jobs:
+  publish:
+    environment: github-pages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: thirdylacson69-arch/OurSpace-Web
+          ref: 8fe04b59420f472463394816fa6182b4bfef21cc
+          persist-credentials: false
+      - run: |
+          grep -F '<title>Hamstah</title>' index.html
+          test -s art/38.webp && test -s art/120.webp
+          test -s manifest.json && test -s sw.js
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - uses: actions/deploy-pages@v4
